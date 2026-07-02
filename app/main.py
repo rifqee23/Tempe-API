@@ -38,8 +38,10 @@ def get_classes():
 
 @app.get("/health", response_model=HealthResponse)
 def health_check():
-    return {"status": "ok", "model_loaded": classifier.session is not None}
-
+    return HealthResponse(
+        status="ok",
+        is_model_loaded=classifier.session is not None
+    )
 
 @app.post("/predict", response_model=PredictionResponse)
 async def predict(file: UploadFile = File(...)):
