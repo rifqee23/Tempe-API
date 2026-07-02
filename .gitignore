@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables (JANGAN commit file .env asli)
+.env
+.env.local
+
+# Docker
+*.log
+
+
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model file (opsional — lihat catatan di bawah)
+# models/*.onnx
