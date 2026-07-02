@@ -59,7 +59,7 @@ def root():
 
 @app.get("/health", response_model=HealthResponse, tags=["Monitoring"])
 def health_check():
-    return {"status": "ok", "model_loaded": classifier.session is not None}
+    return {"status": "ok", "is_model_loaded": classifier.session is not None}
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["Inference"])
