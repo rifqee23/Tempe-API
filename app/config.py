@@ -14,7 +14,7 @@ ARCHITECTURE = os.getenv("ARCHITECTURE", "efficientnet")
 
 # Urutan HARUS sama persis dengan urutan folder saat training
 # (biasanya alphabetical dari ImageDataGenerator / image_dataset_from_directory)
-CLASS_NAMES = ["busuk", "matang", "mentah", "setengah_matang"]
+CLASS_NAMES = ["Matang", "Mentah", "Over-Fermented", "Setengah Matang"]
 
 # ==========================
 # Upload Validation
