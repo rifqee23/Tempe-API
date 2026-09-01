@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, UploadFile, File, HTTPException, Header, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import APIKeyHeader
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -47,7 +48,9 @@ app.add_middleware(
 )
 
 
-def verify_api_key(x_api_key: str = Header(...)):
+api_key_header = APIKeyHeader(name="x-api-key", auto_error=False)
+
+def verify_api_key(x_api_key: str = Depends(api_key_header)):
     if x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="API Key tidak valid")
 

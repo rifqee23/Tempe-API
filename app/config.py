@@ -6,15 +6,15 @@ load_dotenv()
 # ==========================
 # Model Configuration
 # ==========================
-MODEL_PATH = os.getenv("MODEL_PATH", "models/modelzz_efficientnetb0.onnx")
+MODEL_PATH = os.getenv("MODEL_PATH", "models/model_mobilenetv2.onnx")
 IMG_SIZE = (224, 224)
 
-# Pilih salah satu: "mobilenet", "efficientnet", "resnet"
-ARCHITECTURE = os.getenv("ARCHITECTURE", "efficientnet")
+# Pilih salah satu: "mobilenet"
+ARCHITECTURE = os.getenv("ARCHITECTURE", "mobilenetv2")
 
 # Urutan HARUS sama persis dengan urutan folder saat training
 # (biasanya alphabetical dari ImageDataGenerator / image_dataset_from_directory)
-CLASS_NAMES = ["Matang", "Mentah", "Over-Fermented", "Setengah Matang"]
+CLASS_NAMES = ["Fase Awal Fermentasi (0-24 jam)", "Fase Pertumbuhan Miselium (24-36 jam)", "Fase Fermentasi Optimal (36-50 jam)", "Fase Fermentasi Lanjut (Diatas 50 jam)"]
 
 # ==========================
 # Upload Validation
