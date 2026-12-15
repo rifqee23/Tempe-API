@@ -1,5 +1,11 @@
 import io
+import logging
+
+import numpy as np
 from PIL import Image
+
+from app.config import CLASS_NAMES
+from app.model import TempeClassifier
 
 
 def create_dummy_image_bytes(format="JPEG", size=(224, 224)):
@@ -8,6 +14,33 @@ def create_dummy_image_bytes(format="JPEG", size=(224, 224)):
     img.save(buffer, format=format)
     buffer.seek(0)
     return buffer.read()
+
+
+def test_predict_logs_class_index_and_outputs(caplog):
+    class FakeSession:
+        def run(self, output_names, inputs):
+            return [np.array([[0.1, 0.2, 0.6, 0.1]], dtype=np.float32)]
+
+    classifier = TempeClassifier.__new__(TempeClassifier)
+    classifier.session = FakeSession()
+    classifier.input_name = "input"
+    classifier.output_name = "output"
+    classifier._preprocess = lambda image_bytes: np.zeros((1, 224, 224, 3))
+
+    with caplog.at_level(logging.INFO, logger="uvicorn.error"):
+        result = classifier.predict(b"image")
+
+    expected_class = CLASS_NAMES[2]
+    log_message = next(
+        record.getMessage()
+        for record in caplog.records
+        if record.name == "uvicorn.error" and "Prediksi model:" in record.getMessage()
+    )
+    assert result["predicted_class"] == expected_class
+    assert "index=2" in log_message
+    assert f"class_name={expected_class!r}" in log_message
+    assert "(0," in log_message
+    assert "(3," in log_message
 
 
 class TestPredictEndpoint:

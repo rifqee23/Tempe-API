@@ -1,4 +1,5 @@
 import io
+import logging
 import time
 
 import numpy as np
@@ -6,6 +7,8 @@ import onnxruntime as ort
 from PIL import Image, UnidentifiedImageError
 
 from app.config import MODEL_PATH, IMG_SIZE, CLASS_NAMES
+
+logger = logging.getLogger("uvicorn.error")
 
 
 class TempeClassifier:
@@ -28,9 +31,8 @@ class TempeClassifier:
         image = image.convert("RGB").resize(IMG_SIZE)
         arr = np.array(image, dtype=np.float32)
 
-        # EfficientNetB0 preprocess_input = pass-through.
-        # Model sudah menyertakan Rescaling/Normalization pada layer awal,
-        # sehingga arr TETAP pada rentang 0-255, JANGAN dibagi 255 lagi.
+        # MobileNetV2 preprocess_input: skala piksel ke rentang [-1, 1]
+        arr = arr / 127.5 - 1.0
         arr = np.expand_dims(arr, axis=0)  # (1, 224, 224, 3)
         return arr
 
@@ -49,11 +51,22 @@ class TempeClassifier:
 
         pred_idx = int(np.argmax(outputs))
         confidence = float(outputs[pred_idx])
+        predicted_class = CLASS_NAMES[pred_idx]
+        class_outputs = [
+            (i, CLASS_NAMES[i], round(float(score), 4))
+            for i, score in enumerate(outputs)
+        ]
+        logger.info(
+            "Prediksi model: index=%d, class_name=%r, outputs=%s",
+            pred_idx,
+            predicted_class,
+            class_outputs,
+        )
 
         elapsed_ms = (time.perf_counter() - start_time) * 1000
 
         return {
-            "predicted_class": CLASS_NAMES[pred_idx],
+            "predicted_class": predicted_class,
             "confidence": round(confidence, 4),
             "probabilities": {
                 CLASS_NAMES[i]: round(float(p), 4)

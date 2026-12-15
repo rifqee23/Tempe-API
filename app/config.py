@@ -14,8 +14,12 @@ ARCHITECTURE = os.getenv("ARCHITECTURE", "mobilenetv2")
 
 # Urutan HARUS sama persis dengan urutan folder saat training
 # (biasanya alphabetical dari ImageDataGenerator / image_dataset_from_directory)
-CLASS_NAMES = ["Fase Awal Fermentasi (0-24 jam)", "Fase Pertumbuhan Miselium (24-36 jam)", "Fase Fermentasi Optimal (36-50 jam)", "Fase Fermentasi Lanjut (Diatas 50 jam)"]
-
+CLASS_NAMES = [
+    "Fase Fermentasi Optimal (36-50 jam)",     # 0: Matang
+    "Fase Awal Fermentasi (0-24 jam)",         # 1: Mentah
+    "Fase Fermentasi Lanjut (Diatas 50 jam)",  # 2: Over-Fermented
+    "Fase Pertumbuhan Miselium (24-36 jam)",   # 3: Setengah Matang
+]
 # ==========================
 # Upload Validation
 # ==========================
